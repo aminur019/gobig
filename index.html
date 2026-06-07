@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>GO BIG | Premium Wide-Format Printing & Wraps</title>
+    <meta name="description" content="Industry-leading large-format printing, vehicle wraps, and architectural graphics. Nationwide installation. GO BIG OR GO HOME.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600&family=Montserrat:wght@400;700;800;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#FF4D00',
+                        secondary: '#FFD600',
+                        accent: '#00E5FF',
+                        dark: '#0D0D0D',
+                        light: '#F5F5F5',
+                        darkgray: '#1A1A1A',
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        display: ['Anton', 'sans-serif'],
+                        subheading: ['Bebas Neue', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                        alt: ['Poppins', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* ========== BASE STYLES ========== */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: auto;
+        }
+
+        html.lenis, html.lenis body {
+            height: auto;
+        }
+
+        .lenis.lenis-smooth {
+            scroll-behavior: auto !important;
+        }
+
+        .lenis.lenis-smooth [data-lenis-prevent] {
+            overscroll-behavior: contain;
+        }
+
+        .lenis.lenis-stopped {
+            overflow: hidden;
+        }
+
+        .lenis.lenis-smooth iframe {
+            pointer-events: none;
+        }
+
+        body {
+            background-color: #0D0D0D;
+            color: #F5F5F5;
+            overflow-x: hidden;
+        }
+		 .gradient-textt {
+			background: linear-gradient(90deg, #FFD700, #FF6B00);
+			-webkit-background-clip: text;
+			-webkit-text-fill-color: transparent;
+			background-clip: text;
+		  }
+
+        /* Custom Cursor - Desktop only */
+        @media (min-width: 1024px) {
+            body {
+                cursor: none;
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .cursor-dot,
+            .cursor-outline {
+                display: none !important;
+            }
+        }
+
+        .cursor-dot,
+        .cursor-outline {
+            position: fixed;
+            top: 0;
+            left: 0;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background: #FF4D00;
+            box-shadow: 0 0 15px #FF4D00;
+        }
+
+        .cursor-outline {
+            width: 44px;
+            height: 44px;
+            border: 2px solid rgba(255, 77, 0, 0.7);
+            transition: width 0.25s, height 0.25s, background-color 0.25s, border-color 0.25s;
+        }
+
+        body.hovering .cursor-outline {
+            width: 70px;
+            height: 70px;
+            background: rgba(0, 229, 255, 0.1);
+            border-color: #00E5FF;
+        }
+
+        /* Page Loader */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #0D0D0D;
+            z-index: 10001;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .loader-text {
+            font-family: 'Anton', sans-serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            color: white;
+            letter-spacing: 0.15em;
+        }
+
+        .loader-bar {
+            width: 0%;
+            height: 5px;
+            background: linear-gradient(90deg, #FF4D00, #FFD600);
+            margin-top: 25px;
+            border-radius: 5px;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-flex;
+            animation: marquee 22s linear infinite;
+            gap: 2rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Image Reveal */
+        .reveal-image {
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            transition: clip-path 1.2s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .reveal-image.active {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* FAQ Accordion */
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-item.active .faq-content {
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(45deg);
+            color: #FF4D00;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+
+        /* Magnetic Button */
+        .magnetic-btn {
+            transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* Glass Effect */
+        .glass {
+            background: rgba(20, 20, 20, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        /* Mobile Menu */
+        #mobile-menu {
+            transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        #mobile-menu.translate-x-full {
+            transform: translateX(100%);
+        }
+
+        #mobile-menu:not(.translate-x-full) {
+            transform: translateX(0);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0D0D0D;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #FF4D00;
+            border-radius: 4px;
+        }
+
+        /* Process Section Styling */
+        .process-number {
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 30px rgba(255, 77, 0, 0.3);
+        }
+
+        /* Smooth transitions for all interactive elements */
+        a, button, .hover-trigger {
+            transition: all 0.3s ease;
+        }
+    </style>
+	<script>
+        // Right-click নিষ্ক্রিয় করতে
+        document.addEventListener('contextmenu', (event) => event.preventDefault());
+
+        // কীবোর্ড শর্টকাট নিষ্ক্রিয় করতে
+        document.addEventListener('keydown', (event) => {
+            if (
+                (event.ctrlKey && event.key === 's') || // Ctrl+S
+                (event.ctrlKey && event.key === 'u') || // Ctrl+U
+                (event.ctrlKey && event.key === 'c') || // Ctrl+C
+                (event.key === 'F12')                  // F12
+            ) {
+                event.preventDefault();
+                alert("This action is disabled on this website.");
+            }
+        });
+
+        // Address bar থেকে লিংক কপি প্রতিরোধ (Referrer কে হ্যান্ডল করা)
+        window.onload = () => {
+            if (window.location !== window.parent.location) {
+                window.parent.location = window.location;
+            }
+        };
+    </script>
+</head>
+<body class="font-body antialiased bg-dark text-light">
+
+    <!-- ========== CUSTOM CURSOR ========== -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- ========== PAGE LOADER ========== -->
+    <div id="loader">
+        <div class="loader-text">GO <span class="gradient-textt">BIG</span></div>
+        <div class="loader-bar"></div>
+    </div>
+
+    <!-- ========== STICKY NAVIGATION ========== -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 py-6 px-6 lg:px-12 bg-transparent">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <a href="#home" class="text-2xl font-heading font-black text-light tracking-tighter hover-trigger">
+                GO <span class="gradient-textt">BIG</span> <span class="text-primary hidden">GRAPHICS</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex items-center gap-10 font-alt font-medium text-sm tracking-wide text-light/80">
+                <a href="#solutions" class="hover:text-primary transition-colors hover-trigger">Solutions</a>
+                <a href="#industries" class="hover:text-primary transition-colors hover-trigger">Industries</a>
+                <a href="#equipment" class="hover:text-primary transition-colors hover-trigger">Equipment</a>
+                <a href="#projects" class="hover:text-primary transition-colors hover-trigger">Projects</a>
+                <a href="#about" class="hover:text-primary transition-colors hover-trigger">About</a>
+                <a href="#contact" class="hover:text-primary transition-colors hover-trigger">Contact</a>
+            </div>
+
+            <a href="#contact" class="magnetic-btn hidden lg:inline-flex items-center gap-2 bg-primary text-dark font-heading font-bold px-7 py-3 rounded-full hover:bg-accent transition-colors duration-300 hover-trigger">
+                Get A Quote <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button id="mobile-menu-btn" class="lg:hidden text-light text-2xl hover-trigger z-50 relative" aria-label="Open menu">
+                <i class="fa-solid fa-bars" id="menu-icon-bars"></i>
+                <i class="fa-solid fa-xmark hidden" id="menu-icon-xmark"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ========== MOBILE MENU OVERLAY ========== -->
+    <div id="mobile-menu" class="fixed inset-0 bg-dark/98 backdrop-blur-lg z-40 translate-x-full flex flex-col items-center justify-center gap-10">
+        <a href="#solutions" class="text-3xl font-heading font-bold text-light hover:text-primary transition-colors mobile-link">Solutions</a>
+        <a href="#industries" class="text-3xl font-heading font-bold text-light hover:text-primary transition-colors mobile-link">Industries</a>
+        <a href="#equipment" class="text-3xl font-heading font-bold text-light hover:text-primary transition-colors mobile-link">Equipment</a>
+        <a href="#projects" class="text-3xl font-heading font-bold text-light hover:text-primary transition-colors mobile-link">Projects</a>
+        <a href="#about" class="text-3xl font-heading font-bold text-light hover:text-primary transition-colors mobile-link">About</a>
+        <a href="#contact" class="text-3xl font-heading font-bold text-primary transition-colors mobile-link">Get A Quote</a>
+    </div>
+
+    <!-- ========== HERO SECTION ========== -->
+    <section id="home" class="relative h-screen w-full overflow-hidden bg-dark flex items-center">
+        <div class="absolute inset-0 z-0">
+            <img src="hero-bg-image-2.png" 
+                 alt="Giant Elephant Background" 
+                 class="w-full h-full object-fill opacity-50 scale-110" id="hero-bg"
+                 loading="eager">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/85 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full pt-20">
+            <div class="max-w-5xl">
+                <p class="font-subheading text-accent text-2xl md:text-3xl tracking-[0.25em] mb-4" data-aos="fade-down" data-aos-delay="200">
+                    WIDE FORMAT PRINTING
+                </p>
+                <h1 class="font-display text-6xl md:text-8xl lg:text-9xl text-light leading-[0.9] mb-8" data-aos="fade-up" data-aos-delay="400">
+                    GO <span class="gradient-textt">BIG</span> <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">OR GO</span> HOME.
+                </h1>
+                <p class="font-alt text-light/70 text-lg md:text-xl max-w-2xl mb-12 leading-relaxed" data-aos="fade-up" data-aos-delay="600">
+                    Premium large-scale graphics, vehicle wraps, and architectural signage that commands attention and transforms spaces.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-5" data-aos="fade-up" data-aos-delay="800">
+                    <a href="#contact" class="magnetic-btn inline-flex items-center justify-center gap-3 bg-primary text-dark font-heading font-bold text-lg px-9 py-4 rounded-full hover:bg-light transition-all duration-300 hover-trigger">
+                        Request A Quote <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                    <a href="#projects" class="magnetic-btn inline-flex items-center justify-center gap-3 border-2 border-light/30 text-light font-heading font-bold text-lg px-9 py-4 rounded-full hover:bg-light hover:text-dark transition-all duration-300 hover-trigger">
+                        Explore Our Work
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="absolute bottom-10 right-10 hidden lg:block" data-aos="fade-left" data-aos-delay="1000">
+            <div class="glass p-5 rounded-2xl max-w-xs">
+                <div class="flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent text-xl">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <div>
+                        <p class="text-light font-bold font-heading">Fast Turnaround</p>
+                        <p class="text-light/60 text-sm">Nationwide Installation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== TRUSTED BY MARQUEE ========== -->
+    <section class="py-12 bg-dark border-b border-white/10 overflow-hidden">
+	
+        <div class="marquee-container">
+            <div class="marquee-content flex items-center gap-20 text-light/40 font-heading font-black text-2xl md:text-4xl tracking-wider">
+                <span>TECHCORP</span><span class="text-primary">•</span>
+                <span>GLOBAL RETAIL</span><span class="text-secondary">•</span>
+                <span>APEX CONSTRUCTION</span><span class="text-accent">•</span>
+                <span>METRO EVENTS</span><span class="text-primary">•</span>
+                <span>VISION HEALTHCARE</span><span class="text-secondary">•</span>
+                <span>TECHCORP</span><span class="text-primary">•</span>
+                <span>GLOBAL RETAIL</span><span class="text-secondary">•</span>
+                <span>APEX CONSTRUCTION</span><span class="text-accent">•</span>
+                <span>METRO EVENTS</span><span class="text-primary">•</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHY GO BIG (WITH BACKGROUND IMAGES) ========== -->
+    <section id="why-us" class="py-24 bg-darkgray">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-20" data-aos="fade-up">
+                <p class="font-subheading text-primary text-2xl tracking-widest mb-3">THE GO BIG ADVANTAGE</p>
+                <h2 class="font-display text-5xl md:text-6xl text-light">Why Industry Leaders Choose Us</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Fast Turnaround" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/30"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="w-14 h-14 rounded-xl bg-primary/20 backdrop-blur-sm flex items-center justify-center text-primary text-2xl mb-4 group-hover:bg-primary group-hover:text-dark transition-colors">
+                            <i class="fa-solid fa-stopwatch"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Fast Turnaround</h3>
+                        <p class="text-light/70 font-alt text-sm">Rush orders handled with precision. Tight deadlines met without compromise.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Nationwide Installation" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/30"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="w-14 h-14 rounded-xl bg-accent/20 backdrop-blur-sm flex items-center justify-center text-accent text-2xl mb-4 group-hover:bg-accent group-hover:text-dark transition-colors">
+                            <i class="fa-solid fa-truck-fast"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Nationwide Installation</h3>
+                        <p class="text-light/70 font-alt text-sm">Certified teams across US, Canada, UK, Australia, and Europe.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Equipment" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/30"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="w-14 h-14 rounded-xl bg-secondary/20 backdrop-blur-sm flex items-center justify-center text-secondary text-2xl mb-4 group-hover:bg-secondary group-hover:text-dark transition-colors">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">State-of-the-Art Equipment</h3>
+                        <p class="text-light/70 font-alt text-sm">HP Latex, Canon, EFI VUTEk for unmatched color accuracy.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Expert Team" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/30"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="w-14 h-14 rounded-xl bg-primary/20 backdrop-blur-sm flex items-center justify-center text-primary text-2xl mb-4 group-hover:bg-primary group-hover:text-dark transition-colors">
+                            <i class="fa-solid fa-users-gear"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Expert Production Team</h3>
+                        <p class="text-light/70 font-alt text-sm">Master printers with decades of wide-format experience.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://www.orcalean.com/images/custom-solutions/video-thumbnail.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Custom Solutions" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/30"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="w-14 h-14 rounded-xl bg-accent/20 backdrop-blur-sm flex items-center justify-center text-accent text-2xl mb-4 group-hover:bg-accent group-hover:text-dark transition-colors">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Custom Solutions</h3>
+                        <p class="text-light/70 font-alt text-sm">Bespoke engineering for unique substrates and environments.</p>
+                    </div>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="group relative h-80 rounded-2xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="600">
+                    <img src="https://images.unsplash.com/photo-1621275471769-e6aa344546d5?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Premium Materials" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/60 to-dark/30"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <div class="w-14 h-14 rounded-xl bg-secondary/20 backdrop-blur-sm flex items-center justify-center text-secondary text-2xl mb-4 group-hover:bg-secondary group-hover:text-dark transition-colors">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Premium Materials</h3>
+                        <p class="text-light/70 font-alt text-sm">3M, Avery, Oracle certified. Built to withstand time and elements.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== COMPANY IMPACT / COUNTERS ========== -->
+    <section id="stats-section" class="py-24 bg-dark relative overflow-hidden">
+        <div class="absolute inset-0 z-0"><img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?q=80&w=2000&auto=format&fit=crop" alt="Giant Rhino" class="w-full h-full object-cover opacity-40" loading="lazy"><div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/40"></div></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-10 text-center">
+                <div class="p-6" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="font-display text-6xl md:text-8xl text-primary mb-2 flex justify-center items-baseline">
+                        <span id="counter1">0</span><span class="text-4xl md:text-6xl">+</span>
+                    </div>
+                    <p class="font-alt text-light/70 text-lg">SQ FT Printed Monthly</p>
+                </div>
+                <div class="p-6" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="font-display text-6xl md:text-8xl text-accent mb-2 flex justify-center items-baseline">
+                        <span id="counter2">0</span><span class="text-4xl md:text-6xl">+</span>
+                    </div>
+                    <p class="font-alt text-light/70 text-lg">Projects Completed</p>
+                </div>
+                <div class="p-6" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="font-display text-6xl md:text-8xl text-secondary mb-2 flex justify-center items-baseline">
+                        <span id="counter3">0</span><span class="text-4xl md:text-6xl">+</span>
+                    </div>
+                    <p class="font-alt text-light/70 text-lg">Years Experience</p>
+                </div>
+                <div class="p-6" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="font-display text-6xl md:text-8xl text-light mb-2 flex justify-center items-baseline">
+                        <span id="counter4">0</span><span class="text-4xl md:text-6xl">%</span>
+                    </div>
+                    <p class="font-alt text-light/70 text-lg">Client Satisfaction</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== SOLUTIONS ========== -->
+    <section id="solutions" class="py-24 bg-darkgray">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+                <div class="max-w-2xl">
+                    <p class="font-subheading text-primary text-2xl tracking-widest mb-2">OUR CAPABILITIES</p>
+                    <h2 class="font-display text-5xl md:text-6xl text-light">Comprehensive Printing Solutions</h2>
+                </div>
+                <a href="#contact" class="hidden md:inline-flex items-center gap-2 text-light font-heading font-bold hover:text-primary transition-colors mt-6 md:mt-0 hover-trigger">
+                    View All Services <i class="fa-solid fa-arrow-right"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer hover-trigger" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://www.kickcharge.com/wp-content/uploads/2024/04/leveled-concrete-ford-transit-mockuplogo_.jpg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Vehicle Wraps" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Vehicle Wraps</h3>
+                        <p class="text-light/70 font-alt text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Full and partial wraps that turn your fleet into mobile billboards.</p>
+                    </div>
+                </div>
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer hover-trigger" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://colorreflections.com/wp-content/uploads/2023/10/POP-2.png" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Retail Displays" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Retail Displays</h3>
+                        <p class="text-light/70 font-alt text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Point-of-purchase graphics that drive sales and enhance brand presence.</p>
+                    </div>
+                </div>
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer hover-trigger" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://eventbrandinguk.com/wp-content/uploads/2025/02/WhatsApp-Image-2025-01-04-at-00.04.33-scaled.jpeg" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Event Graphics" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Event Graphics</h3>
+                        <p class="text-light/70 font-alt text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Immersive environments for unforgettable experiences.</p>
+                    </div>
+                </div>
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer hover-trigger" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Building Signage" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Building Signage</h3>
+                        <p class="text-light/70 font-alt text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Architectural dimensional letters and facade wraps.</p>
+                    </div>
+                </div>
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer hover-trigger" data-aos="fade-up" data-aos-delay="500">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=800&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Wall Murals" loading="lazy">
+                    <div class="absolute inset-0 bg-gradient-to-t from-dark via-dark/50 to-transparent opacity-80 group-hover:opacity-90 transition-opacity"></div>
+                    <div class="absolute bottom-0 left-0 p-8 w-full">
+                        <h3 class="font-heading font-bold text-2xl text-light mb-2">Wall Murals</h3>
+                        <p class="text-light/70 font-alt text-sm mb-4 opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500">Transform blank walls into branded works of art.</p>
+                    </div>
+                </div>
+                <div class="group relative h-80 rounded-2xl overflow-hidden cursor-pointer hover-trigger bg-dark flex flex-col items-center justify-center text-center p-8 border-2 border-dashed border-white/20 hover:border-primary transition-colors" data-aos="fade-up" data-aos-delay="600">
+                    <div class="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-primary text-3xl mb-6"><i class="fa-solid fa-plus"></i></div>
+                    <h3 class="font-heading font-bold text-2xl text-light mb-2">Custom Solutions</h3>
+                    <p class="text-light/70 font-alt text-sm mb-6">Have a unique project in mind?</p>
+                    <a href="#contact" class="inline-flex items-center gap-2 bg-light text-dark font-bold px-6 py-3 rounded-full hover:bg-primary transition-colors hover-trigger">Contact Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== INDUSTRIES (WITH BACKGROUND IMAGES) ========== -->
+    <section id="industries" class="py-24 bg-dark">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <p class="font-subheading text-accent text-2xl tracking-widest mb-2">SECTORS</p>
+                <h2 class="font-display text-5xl md:text-6xl text-light">Industries We Serve</h2>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="100">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Retail" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-store text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Retail</h4>
+                    </div>
+                </div>
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="150">
+                    <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?q=80&w=600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Hospitality" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-hotel text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Hospitality</h4>
+                    </div>
+                </div>
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="200">
+                    <img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Healthcare" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-hospital text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Healthcare</h4>
+                    </div>
+                </div>
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="250">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Real Estate" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-building text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Real Estate</h4>
+                    </div>
+                </div>
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="300">
+                    <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Construction" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-helmet-safety text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Construction</h4>
+                    </div>
+                </div>
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="350">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?q=80&w=600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Events" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-calendar-days text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Events</h4>
+                    </div>
+                </div>
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="400">
+                    <img src="https://img.magnific.com/premium-vector/education-supplies-concept-isolated-icon_25030-13387.jpg?semt=ais_hybrid&w=740&q=80" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Education" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-graduation-cap text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Education</h4>
+                    </div>
+                </div>
+                <div class="group relative h-56 rounded-xl overflow-hidden hover-trigger" data-aos="fade-up" data-aos-delay="450">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?q=80&w=600&auto=format&fit=crop" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" alt="Government" loading="lazy">
+                    <div class="absolute inset-0 bg-dark/70 group-hover:bg-dark/50 transition-colors"></div>
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-4">
+                        <i class="fa-solid fa-landmark text-4xl text-light/60 group-hover:text-accent mb-3 transition-colors"></i>
+                        <h4 class="font-heading font-bold text-light text-lg">Government</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FEATURED PROJECTS ========== -->
+    <section id="projects" class="py-24 bg-darkgray">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <p class="font-subheading text-primary text-2xl tracking-widest mb-2">PORTFOLIO</p>
+                <h2 class="font-display text-5xl md:text-6xl text-light">Featured Projects</h2>
+            </div>
+            <div class="space-y-24">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" data-aos="fade-up">
+                    <div class="relative rounded-2xl overflow-hidden group hover-trigger">
+                        <img src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?q=80&w=1000&auto=format&fit=crop" class="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105" alt="Fleet Wrap" loading="lazy">
+                        <div class="absolute top-4 left-4 bg-primary text-dark font-bold px-4 py-2 rounded-full text-sm">Vehicle Fleet</div>
+                    </div>
+                    <div>
+                        <h3 class="font-display text-4xl md:text-5xl text-light mb-6">Metro Transit Full Fleet Wrap</h3>
+                        <div class="space-y-6 font-alt text-light/70">
+                            <div><h4 class="font-heading font-bold text-light text-lg mb-2">The Challenge</h4><p>Wrap 50+ vehicles in 14 days with zero downtime.</p></div>
+                            <div><h4 class="font-heading font-bold text-light text-lg mb-2">The Solution</h4><p>4 installation teams, 3M Controltac vinyl.</p></div>
+                            <div><h4 class="font-heading font-bold text-primary text-lg mb-2">The Result</h4><p>Completed in 12 days. 40% brand recognition increase.</p></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center" data-aos="fade-up">
+                    <div class="order-2 lg:order-1">
+                        <h3 class="font-display text-4xl md:text-5xl text-light mb-6">Apex Arena Interior Mural</h3>
+                        <div class="space-y-6 font-alt text-light/70">
+                            <div><h4 class="font-heading font-bold text-light text-lg mb-2">The Challenge</h4><p>10,000 sq ft blank wall transformation.</p></div>
+                            <div><h4 class="font-heading font-bold text-light text-lg mb-2">The Solution</h4><p>Acoustically transparent fabric system.</p></div>
+                            <div><h4 class="font-heading font-bold text-accent text-lg mb-2">The Result</h4><p>Featured in Architectural Digest.</p></div>
+                        </div>
+                    </div>
+                    <div class="order-1 lg:order-2 relative rounded-2xl overflow-hidden group hover-trigger">
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?q=80&w=1000&auto=format&fit=crop" class="w-full h-[500px] object-cover transition-transform duration-700 group-hover:scale-105" alt="Arena Mural" loading="lazy">
+                        <div class="absolute top-4 right-4 bg-accent text-dark font-bold px-4 py-2 rounded-full text-sm">Architectural</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== EQUIPMENT ========== -->
+    <section id="equipment" class="py-24 bg-dark relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/5 to-transparent pointer-events-none"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16" data-aos="fade-up">
+                <div class="max-w-2xl"><p class="font-subheading text-secondary text-2xl tracking-widest mb-2">THE ARSENAL</p><h2 class="font-display text-5xl md:text-6xl text-light">Premium Equipment</h2></div>
+            </div>
+            <div class="swiper equipment-swiper pb-12" data-aos="fade-up" data-aos-delay="200">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide"><div class="bg-darkgray border border-white/10 rounded-2xl overflow-hidden h-full hover:border-primary/50 transition-colors"><img src="https://media.exapro.com/product/2020/11/P01117011/c46605245ce3b385172ff3faf1197e1f/hp-latex-3100-p01117011_2.jpeg" class="w-full h-48 object-cover" alt="HP Latex" loading="lazy"><div class="p-8"><h3 class="font-heading font-bold text-2xl text-light mb-2">HP Latex 3100</h3><p class="text-accent font-alt text-sm mb-4">64" Wide Format</p><ul class="space-y-2 text-light/60 font-alt text-sm"><li><i class="fa-solid fa-check text-primary mr-2"></i>Odorless, eco-friendly inks</li><li><i class="fa-solid fa-check text-primary mr-2"></i>Uncoated media support</li><li><i class="fa-solid fa-check text-primary mr-2"></i>High-speed production</li></ul></div></div></div>
+                    <div class="swiper-slide"><div class="bg-darkgray border border-white/10 rounded-2xl overflow-hidden h-full hover:border-accent/50 transition-colors"><img src="https://images.squarespace-cdn.com/content/v1/5a802676b7411c2497540b80/1621416450186-O11SSGRWNGWZU8HNBG7Q/CANON-UVGEL-TEXINTEL.jpg" class="w-full h-48 object-cover" alt="Canon" loading="lazy"><div class="p-8"><h3 class="font-heading font-bold text-2xl text-light mb-2">Canon Colorado</h3><p class="text-accent font-alt text-sm mb-4">64" Wide Format</p><ul class="space-y-2 text-light/60 font-alt text-sm"><li><i class="fa-solid fa-check text-accent mr-2"></i>MOL (Media Optimization)</li><li><i class="fa-solid fa-check text-accent mr-2"></i>Textile & wallpaper certified</li><li><i class="fa-solid fa-check text-accent mr-2"></i>Consistent gloss uniformity</li></ul></div></div></div>
+                    <div class="swiper-slide"><div class="bg-darkgray border border-white/10 rounded-2xl overflow-hidden h-full hover:border-secondary/50 transition-colors"><img src="https://shop.ss-signs.com.au/cdn/shop/articles/efi-vutek-5r-891456.jpg?v=1755755139" class="w-full h-48 object-cover" alt="EFI VUTEk" loading="lazy"><div class="p-8"><h3 class="font-heading font-bold text-2xl text-light mb-2">EFI VUTEk 5r</h3><p class="text-accent font-alt text-sm mb-4">Super Wide Format</p><ul class="space-y-2 text-light/60 font-alt text-sm"><li><i class="fa-solid fa-check text-secondary mr-2"></i>16.7 ft (5.1m) print width</li><li><i class="fa-solid fa-check text-secondary mr-2"></i>True 1200 dpi resolution</li><li><i class="fa-solid fa-check text-secondary mr-2"></i>Rigid & roll-to-roll capability</li></ul></div></div></div>
+                </div>
+                <div class="swiper-pagination mt-8"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== PRODUCTION PROCESS (STYLISH) ========== -->
+    <section id="process" class="py-24 bg-darkgray relative overflow-hidden">
+	
+	        <div class="absolute inset-0 z-0">
+            <img src="hero-bg-image.png" 
+                 alt="Giant Elephant Background" 
+                 class="w-full h-full object-cover opacity-50 scale-110" id="hero-bg"
+                 loading="eager">
+            <div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/85 to-transparent"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent"></div>
+        </div>
+        <div class="absolute top-0 left-0 w-full h-full pointer-events-none">
+            <div class="absolute top-20 left-10 w-64 h-64 bg-primary/5 rounded-full blur-3xl"></div>
+            <div class="absolute bottom-20 right-10 w-96 h-96 bg-accent/5 rounded-full blur-3xl"></div>
+        </div>
+        <div class="max-w-6xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center mb-20" data-aos="fade-up">
+                <p class="font-subheading text-primary text-2xl tracking-widest mb-3">HOW WE WORK</p>
+                <h2 class="font-display text-5xl md:text-7xl text-light">Our Production Process</h2>
+                <p class="font-alt text-light/50 text-lg mt-4 max-w-2xl mx-auto">A seamless journey from concept to installation, engineered for perfection.</p>
+            </div>
+            <div class="relative">
+                <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-1 bg-gradient-to-b from-primary via-secondary to-accent transform -translate-x-1/2 rounded-full opacity-50"></div>
+                <div class="space-y-16 md:space-y-24">
+                    <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-16" data-aos="fade-up">
+                        <div class="flex-1 md:text-right md:pr-8 order-2 md:order-1"><span class="text-primary font-subheading text-lg tracking-widest">STEP ONE</span><h3 class="font-heading font-bold text-3xl md:text-4xl text-light mt-2 mb-4">Discovery & Consultation</h3><p class="text-light/60 font-alt text-lg leading-relaxed">We analyze your vision, environment, and goals to craft the perfect large-format strategy.</p></div>
+                        <div class="process-number w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-primary to-orange-700 text-dark font-display text-3xl md:text-4xl flex items-center justify-center border-4 border-darkgray z-10 order-1 md:order-2 shadow-2xl shadow-primary/20 flex-shrink-0">01</div>
+                        <div class="flex-1 order-3 hidden md:block"></div>
+                    </div>
+                    <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-16" data-aos="fade-up">
+                        <div class="flex-1 order-2 md:order-1 hidden md:block"></div>
+                        <div class="process-number w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-dark to-gray-800 text-light font-display text-3xl md:text-4xl flex items-center justify-center border-4 border-darkgray z-10 order-1 md:order-2 shadow-2xl shadow-white/10 flex-shrink-0">02</div>
+                        <div class="flex-1 md:text-left md:pl-8 order-3"><span class="text-accent font-subheading text-lg tracking-widest">STEP TWO</span><h3 class="font-heading font-bold text-3xl md:text-4xl text-light mt-2 mb-4">Design & Engineering</h3><p class="text-light/60 font-alt text-lg leading-relaxed">Our prepress experts optimize artwork, ensure perfect color matching, and engineer for scale.</p></div>
+                    </div>
+                    <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-16" data-aos="fade-up">
+                        <div class="flex-1 md:text-right md:pr-8 order-2 md:order-1"><span class="text-secondary font-subheading text-lg tracking-widest">STEP THREE</span><h3 class="font-heading font-bold text-3xl md:text-4xl text-light mt-2 mb-4">Proof & Approval</h3><p class="text-light/60 font-alt text-lg leading-relaxed">Digital and physical proofs provided for your sign-off before production begins.</p></div>
+                        <div class="process-number w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-dark to-gray-800 text-light font-display text-3xl md:text-4xl flex items-center justify-center border-4 border-darkgray z-10 order-1 md:order-2 shadow-2xl shadow-white/10 flex-shrink-0">03</div>
+                        <div class="flex-1 order-3 hidden md:block"></div>
+                    </div>
+                    <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-16" data-aos="fade-up">
+                        <div class="flex-1 order-2 md:order-1 hidden md:block"></div>
+                        <div class="process-number w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-dark to-gray-800 text-light font-display text-3xl md:text-4xl flex items-center justify-center border-4 border-darkgray z-10 order-1 md:order-2 shadow-2xl shadow-white/10 flex-shrink-0">04</div>
+                        <div class="flex-1 md:text-left md:pl-8 order-3"><span class="text-primary font-subheading text-lg tracking-widest">STEP FOUR</span><h3 class="font-heading font-bold text-3xl md:text-4xl text-light mt-2 mb-4">Premium Production</h3><p class="text-light/60 font-alt text-lg leading-relaxed">State-of-the-art printers produce your graphics with rigorous quality control at every stage.</p></div>
+                    </div>
+                    <div class="relative flex flex-col md:flex-row items-center gap-8 md:gap-16" data-aos="fade-up">
+                        <div class="flex-1 md:text-right md:pr-8 order-2 md:order-1"><span class="text-accent font-subheading text-lg tracking-widest">STEP FIVE</span><h3 class="font-heading font-bold text-3xl md:text-4xl text-light mt-2 mb-4">Flawless Installation</h3><p class="text-light/60 font-alt text-lg leading-relaxed">Certified technicians ensure perfect application and complete site cleanup.</p></div>
+                        <div class="process-number w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br from-accent to-blue-600 text-dark font-display text-3xl md:text-4xl flex items-center justify-center border-4 border-darkgray z-10 order-1 md:order-2 shadow-2xl shadow-accent/20 flex-shrink-0">05</div>
+                        <div class="flex-1 order-3 hidden md:block"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FAQ ========== -->
+    <section class="py-24 bg-dark">
+	
+        <div class="max-w-4xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16" data-aos="fade-up"><p class="font-subheading text-primary text-2xl tracking-widest mb-2">SUPPORT</p><h2 class="font-display text-5xl md:text-6xl text-light">Frequently Asked Questions</h2></div>
+            <div class="space-y-4" data-aos="fade-up" data-aos-delay="200">
+                <div class="faq-item border border-white/10 rounded-xl overflow-hidden bg-darkgray"><button class="faq-trigger w-full flex justify-between items-center p-6 text-left hover:bg-dark/5 transition-colors hover-trigger"><span class="font-heading font-bold text-lg text-light">What is the typical turnaround time?</span><i class="fa-solid fa-plus faq-icon text-light"></i></button><div class="faq-content"><div class="p-6 pt-0 text-light/70 font-alt">5-7 business days standard. Rush services available (48-72 hours).</div></div></div>
+                <div class="faq-item border border-white/10 rounded-xl overflow-hidden bg-darkgray"><button class="faq-trigger w-full flex justify-between items-center p-6 text-left hover:bg-dark/5 transition-colors hover-trigger"><span class="font-heading font-bold text-lg text-light">Do you offer nationwide installation?</span><i class="fa-solid fa-plus faq-icon text-light"></i></button><div class="faq-content"><div class="p-6 pt-0 text-light/70 font-alt">Yes, certified 3M installers across US, Canada, UK, Australia, and Europe.</div></div></div>
+                <div class="faq-item border border-white/10 rounded-xl overflow-hidden bg-darkgray"><button class="faq-trigger w-full flex justify-between items-center p-6 text-left hover:bg-dark/5 transition-colors hover-trigger"><span class="font-heading font-bold text-lg text-light">What file formats do you accept?</span><i class="fa-solid fa-plus faq-icon text-light"></i></button><div class="faq-content"><div class="p-6 pt-0 text-light/70 font-alt">AI, EPS, PDF, PSD, TIFF at 100-150 DPI at final print size.</div></div></div>
+                <div class="faq-item border border-white/10 rounded-xl overflow-hidden bg-darkgray"><button class="faq-trigger w-full flex justify-between items-center p-6 text-left hover:bg-dark/5 transition-colors hover-trigger"><span class="font-heading font-bold text-lg text-light">How long do outdoor graphics last?</span><i class="fa-solid fa-plus faq-icon text-light"></i></button><div class="faq-content"><div class="p-6 pt-0 text-light/70 font-alt">5-7 years with 3M/Avery premium materials and overlaminate.</div></div></div>
+                <div class="faq-item border border-white/10 rounded-xl overflow-hidden bg-darkgray"><button class="faq-trigger w-full flex justify-between items-center p-6 text-left hover:bg-dark/5 transition-colors hover-trigger"><span class="font-heading font-bold text-lg text-light">Can you match our brand guidelines?</span><i class="fa-solid fa-plus faq-icon text-light"></i></button><div class="faq-content"><div class="p-6 pt-0 text-light/70 font-alt">Absolutely. We specialize in Pantone color matching and brand consistency.</div></div></div>
+                <div class="faq-item border border-white/10 rounded-xl overflow-hidden bg-darkgray"><button class="faq-trigger w-full flex justify-between items-center p-6 text-left hover:bg-dark/5 transition-colors hover-trigger"><span class="font-heading font-bold text-lg text-light">Do you offer warranties?</span><i class="fa-solid fa-plus faq-icon text-light"></i></button><div class="faq-content"><div class="p-6 pt-0 text-light/70 font-alt">2-year workmanship warranty + manufacturer warranties (5-7 years).</div></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== ABOUT ========== -->
+    <section id="about" class="py-24 bg-darkgray overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative" data-aos="fade-right">
+                    <div class="absolute -top-4 -left-4 w-24 h-24 border-t-4 border-l-4 border-primary rounded-tl-3xl"></div>
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=1000&auto=format&fit=crop" alt="Production Facility" class="rounded-2xl w-full h-[600px] object-cover reveal-image" id="about-img" loading="lazy">
+                    <div class="absolute -bottom-4 -right-4 w-24 h-24 border-b-4 border-r-4 border-accent rounded-br-3xl"></div>
+                </div>
+                <div data-aos="fade-left">
+                    <p class="font-subheading text-accent text-2xl tracking-widest mb-2">ABOUT US</p>
+                    <h2 class="font-display text-5xl md:text-6xl text-light mb-8">We Don't Just Print.<br>We Engineer Impact.</h2>
+                    <div class="space-y-6 font-alt text-light/70 text-lg leading-relaxed mb-10"><p>15+ years pushing wide-format boundaries. We are a production partner for brands that refuse to be ignored.</p></div>
+                    <a href="#contact" class="inline-flex items-center gap-3 bg-light text-dark font-heading font-bold px-8 py-4 rounded-full hover:bg-primary transition-colors hover-trigger">Meet The Team <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== FINAL CTA ========== -->
+    <section class="relative py-32 bg-dark overflow-hidden">
+        <div class="absolute inset-0 z-0"><img src="https://images.unsplash.com/photo-1535591273668-578e31182c4f?q=80&w=2000&auto=format&fit=crop" alt="Giant Rhino" class="w-full h-full object-cover opacity-40" loading="lazy"><div class="absolute inset-0 bg-gradient-to-r from-dark via-dark/90 to-dark/40"></div></div>
+        <div class="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
+            <h2 class="font-display text-6xl md:text-8xl lg:text-9xl text-light mb-6" data-aos="zoom-in">READY TO THINK <span class="text-primary">BIGGER?</span></h2>
+            <p class="font-alt text-light/70 text-xl md:text-2xl max-w-2xl mx-auto mb-12" data-aos="fade-up" data-aos-delay="200">Let's create graphics that get noticed, remembered, and talked about.</p>
+            <a href="#contact" class="magnetic-btn inline-flex items-center gap-3 bg-primary text-dark font-heading font-bold text-xl px-10 py-5 rounded-full hover:bg-light transition-all duration-300 hover-trigger shadow-2xl shadow-primary/20" data-aos="fade-up" data-aos-delay="400">Get A Quote Today <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+    </section>
+
+    <!-- ========== CONTACT ========== -->
+    <section id="contact" class="py-24 bg-darkgray">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 overflow-hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16">
+                <div data-aos="fade-right">
+                    <p class="font-subheading text-primary text-2xl tracking-widest mb-2">GET IN TOUCH</p>
+                    <h2 class="font-display text-5xl md:text-6xl text-light mb-8">Let's Start Your Project</h2>
+                    <p class="font-alt text-light/60 text-lg mb-12">We typically respond within 2 hours during business days.</p>
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-6"><div class="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center text-primary text-xl flex-shrink-0"><i class="fa-solid fa-phone"></i></div><div><h4 class="font-heading font-bold text-light text-lg mb-1">Phone</h4><p class="font-alt text-light/60">+1 (800) 555-GO-BIG</p></div></div>
+                        <div class="flex items-start gap-6"><div class="w-14 h-14 rounded-full bg-accent/10 flex items-center justify-center text-accent text-xl flex-shrink-0"><i class="fa-solid fa-envelope"></i></div><div><h4 class="font-heading font-bold text-light text-lg mb-1">Email</h4><p class="font-alt text-light/60">quotes@gobiggraphics.com</p></div></div>
+                        <div class="flex items-start gap-6"><div class="w-14 h-14 rounded-full bg-secondary/10 flex items-center justify-center text-secondary text-xl flex-shrink-0"><i class="fa-solid fa-location-dot"></i></div><div><h4 class="font-heading font-bold text-light text-lg mb-1">Headquarters</h4><p class="font-alt text-light/60">1234 Industrial Blvd, Suite 500<br>Los Angeles, CA 90021</p></div></div>
+                    </div>
+                </div>
+                <div class="bg-dark p-8 md:p-12 rounded-3xl border border-white/10 shadow-2xl" data-aos="fade-left">
+                    <form class="space-y-6" onsubmit="event.preventDefault(); alert('Thank you! We will contact you shortly.');">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <input type="text" required placeholder="First Name" class="w-full bg-darkgray border border-white/10 rounded-xl px-5 py-3.5 text-light font-alt focus:outline-none focus:border-primary">
+                            <input type="text" required placeholder="Last Name" class="w-full bg-darkgray border border-white/10 rounded-xl px-5 py-3.5 text-light font-alt focus:outline-none focus:border-primary">
+                        </div>
+                        <input type="email" required placeholder="Email Address" class="w-full bg-darkgray border border-white/10 rounded-xl px-5 py-3.5 text-light font-alt focus:outline-none focus:border-primary">
+                        <input type="tel" placeholder="Phone Number" class="w-full bg-darkgray border border-white/10 rounded-xl px-5 py-3.5 text-light font-alt focus:outline-none focus:border-primary">
+                        <select required class="w-full bg-darkgray border border-white/10 rounded-xl px-5 py-3.5 text-light font-alt focus:outline-none focus:border-primary"><option value="">Select project type...</option><option>Vehicle Wrap</option><option>Building Signage</option><option>Event Graphics</option><option>Retail Display</option><option>Wall Mural</option><option>Other</option></select>
+                        <textarea rows="4" required placeholder="Project details..." class="w-full bg-darkgray border border-white/10 rounded-xl px-5 py-3.5 text-light font-alt focus:outline-none focus:border-primary"></textarea>
+                        <button type="submit" class="magnetic-btn w-full bg-primary text-dark font-heading font-bold text-lg py-4 rounded-xl hover:bg-light transition-colors flex items-center justify-center gap-3">Send Request <i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+			<div class="mt-12 ">
+			<iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d89500.09648369224!2d-118.25137875726718!3d34.057266628250304!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c62ffc221dbf%3A0x9412455f5feca298!2s1234%20Industrial%20St%20%23500%2C%20Los%20Angeles%2C%20CA%2090021%2C%20USA!5e1!3m2!1sen!2sbd!4v1780846885036!5m2!1sen!2sbd" " style="border:0; width:100%; height:400px; border-radius:50px; " allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+			</div>
+        </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-dark border-t border-white/10 pt-20 pb-10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div><a href="#home" class="text-2xl font-heading font-black text-light tracking-tighter mb-6 block">GO <span class="gradient-textt">BIG</span> <span class="text-primary">GRAPHICS</span></a><p class="font-alt text-light/50 leading-relaxed mb-6">Premium wide-format printing for brands that demand visibility.</p></div>
+                <div><h4 class="font-heading font-bold text-light text-lg mb-6">Quick Links</h4><ul class="space-y-3 font-alt text-light/50"><li><a href="#home" class="hover:text-primary">Home</a></li><li><a href="#about" class="hover:text-primary">About</a></li><li><a href="#projects" class="hover:text-primary">Portfolio</a></li><li><a href="#contact" class="hover:text-primary">Contact</a></li></ul></div>
+                <div><h4 class="font-heading font-bold text-light text-lg mb-6">Services</h4><ul class="space-y-3 font-alt text-light/50"><li><a href="#" class="hover:text-primary">Vehicle Wraps</a></li><li><a href="#" class="hover:text-primary">Fleet Graphics</a></li><li><a href="#" class="hover:text-primary">Building Signage</a></li><li><a href="#" class="hover:text-primary">Wall Murals</a></li></ul></div>
+                <div><h4 class="font-heading font-bold text-light text-lg mb-6">Newsletter</h4><p class="font-alt text-light/50 mb-4">Subscribe for updates.</p><form class="flex gap-2" onsubmit="event.preventDefault();"><input type="email" placeholder="Your email" class="flex-1 bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-light"><button type="submit" class="bg-primary text-dark px-4 py-2 rounded-lg font-bold"><i class="fa-solid fa-paper-plane"></i></button></form></div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4"><p class="font-alt text-light/30 text-sm">&copy; 2026 GO Big Graphics. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+
+    <script>
+        // ========== 1. LENIS SMOOTH SCROLLING (FIXED & WORKING PERFECTLY) ==========
+        const lenis = new Lenis({
+            duration: 0.8,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+            mouseMultiplier: 1,
+            smoothTouch: false,
+            touchMultiplier: 2,
+            infinite: false,
+        });
+
+        // RAF loop for Lenis
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // ========== 2. PAGE LOADER ==========
+        window.addEventListener('load', () => {
+            const tl = gsap.timeline();
+            tl.to('.loader-bar', { width: '100%', duration: 1.2, ease: 'power2.inOut' })
+              .to('.loader-text', { y: -50, opacity: 0, duration: 0.4 })
+              .to('#loader', { yPercent: -100, duration: 0.7, ease: 'power4.inOut' })
+              .from('#hero-bg', { scale: 1.2, duration: 1.5, ease: 'power2.out' }, '-=0.5');
+        });
+
+        // ========== 3. CUSTOM CURSOR ==========
+        const cursorDot = document.querySelector('.cursor-dot');
+        const cursorOutline = document.querySelector('.cursor-outline');
+        const hoverTriggers = document.querySelectorAll('.hover-trigger');
+
+        if (cursorDot && cursorOutline && window.innerWidth >= 1024) {
+            window.addEventListener('mousemove', (e) => {
+                cursorDot.style.left = `${e.clientX}px`;
+                cursorDot.style.top = `${e.clientY}px`;
+                cursorOutline.style.left = `${e.clientX}px`;
+                cursorOutline.style.top = `${e.clientY}px`;
+            });
+
+            hoverTriggers.forEach(trigger => {
+                trigger.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+                trigger.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+            });
+        }
+
+        // ========== 4. MAGNETIC BUTTONS ==========
+        document.querySelectorAll('.magnetic-btn').forEach(btn => {
+            btn.addEventListener('mousemove', (e) => {
+                const rect = btn.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                btn.style.transform = `translate(${x * 0.2}px, ${y * 0.2}px)`;
+            });
+            btn.addEventListener('mouseleave', () => btn.style.transform = 'translate(0px, 0px)');
+        });
+
+        // ========== 5. AOS ==========
+        AOS.init({ duration: 800, once: true, offset: 100 });
+
+        // ========== 6. NAVBAR SCROLL ==========
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('bg-dark/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                navbar.classList.remove('py-6', 'bg-transparent');
+            } else {
+                navbar.classList.remove('bg-dark/90', 'backdrop-blur-md', 'shadow-lg', 'py-4');
+                navbar.classList.add('py-6', 'bg-transparent');
+            }
+        });
+
+        // ========== 7. MOBILE MENU ==========
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIconBars = document.getElementById('menu-icon-bars');
+        const menuIconXmark = document.getElementById('menu-icon-xmark');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function openMobileMenu() {
+            mobileMenu.classList.remove('translate-x-full');
+            if (menuIconBars) menuIconBars.classList.add('hidden');
+            if (menuIconXmark) menuIconXmark.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            mobileMenu.classList.add('translate-x-full');
+            if (menuIconBars) menuIconBars.classList.remove('hidden');
+            if (menuIconXmark) menuIconXmark.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        mobileMenuBtn.addEventListener('click', () => {
+            if (mobileMenu.classList.contains('translate-x-full')) {
+                openMobileMenu();
+            } else {
+                closeMobileMenu();
+            }
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                closeMobileMenu();
+            });
+        });
+
+        // ========== 8. COUNTER ANIMATION ==========
+        function animateCounter(elementId, target, duration = 2.5) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / (duration * 1000), 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const currentValue = Math.floor(target * eased);
+                element.textContent = currentValue.toLocaleString();
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    element.textContent = target.toLocaleString();
+                }
+            }
+            requestAnimationFrame(updateCounter);
+        }
+
+        const statsSection = document.getElementById('stats-section');
+        if (statsSection) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter('counter1', 50000);
+                        animateCounter('counter2', 1200);
+                        animateCounter('counter3', 18);
+                        animateCounter('counter4', 99);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            observer.observe(statsSection);
+        }
+
+        // ========== 9. SWIPER ==========
+        new Swiper('.equipment-swiper', {
+            slidesPerView: 1,
+            spaceBetween: 30,
+            pagination: { el: '.swiper-pagination', clickable: true },
+            breakpoints: { 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }
+        });
+
+        // ========== 10. FAQ ACCORDION ==========
+        document.querySelectorAll('.faq-item').forEach(item => {
+            const trigger = item.querySelector('.faq-trigger');
+            trigger.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+                if (!isActive) item.classList.add('active');
+            });
+        });
+
+        // ========== 11. IMAGE REVEAL ==========
+        const aboutImg = document.getElementById('about-img');
+        if (aboutImg) {
+            ScrollTrigger.create({
+                trigger: aboutImg,
+                start: 'top 80%',
+                onEnter: () => aboutImg.classList.add('active'),
+                once: true
+            });
+        }
+
+        // ========== 12. SMOOTH SCROLL FOR ANCHOR LINKS (FALLBACK) ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    e.preventDefault();
+                    lenis.scrollTo(targetElement, {
+                        offset: -80,
+                        duration: 0.8,
+                        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
